@@ -36,7 +36,7 @@
     "txt"
   ],
   "dependencies": {
-    "@keyvhq/memoize": "~2.2.7",
+    "@keyvhq/memoize": "~2.3.0",
     "reachable-url": "~2.1.4"
   },
   "devDependencies": {
