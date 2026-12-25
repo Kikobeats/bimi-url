@@ -61,9 +61,9 @@ Returns a `getLogo(domain)` function, memoized per hostname queried.
 
 Type: `object`
 
-Any option to be passed to [reachable-url](https://github.com/Kikobeats/reachable-url) when the logo URL is checked, including [got 16](https://github.com/sindresorhus/got#documentation) options such as `cache`. got refuses an option it does not know, and the logo then counts as not reachable.
+Any option to be passed to [reachable-url](https://github.com/Kikobeats/reachable-url) when the logo URL is checked, including [got 16](https://github.com/sindresorhus/got#documentation) options such as `cache`. got refuses an option it does not know, or a value it cannot take, and the logo then counts as not reachable, which is cached like any other absence.
 
-An invalid option, like a negative `maxBody`, makes `getLogo` reject with a `TypeError` on the first call rather than silently checking nothing.
+A negative `maxBody` makes `getLogo` reject with a `TypeError` on the first call rather than silently checking nothing.
 
 ##### keyvOpts
 

@@ -1,10 +1,18 @@
-type ResolveLogoUrl = (logoUrl: string, gotOpts?: import('got').OptionsInit) => Promise<string | undefined>
+type OptionsInit = import('got', { with: { 'resolution-mode': 'import' } }).OptionsInit
+
+type GotOptions = Omit<OptionsInit, 'timeout' | 'retry'> & {
+  timeout?: OptionsInit['timeout'] | number,
+  retry?: OptionsInit['retry'] | number,
+  maxBody?: number
+}
+
+type ResolveLogoUrl = (logoUrl: string, gotOpts?: GotOptions) => Promise<string | undefined>
 
 type Options = {
   /**
-   * https://github.com/sindresorhus/got#options
+   * https://github.com/Kikobeats/reachable-url#options
    */
-  gotOpts?: import('got').OptionsInit,
+  gotOpts?: GotOptions,
 
   /**
    * https://github.com/microlinkhq/keyv/tree/master/packages/memoize#keyvoptions

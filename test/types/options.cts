@@ -1,0 +1,9 @@
+import createGetLogo = require('../../src')
+
+createGetLogo({ gotOpts: { timeout: 1000, retry: 0, maxBody: 1 } })
+createGetLogo({ gotOpts: { timeout: { request: 1000 }, retry: { limit: 0 } } })
+createGetLogo({ gotOpts: { dnsLookup: undefined }, keyvOpts: { ttl: 1000 } })
+createGetLogo.resolveLogoUrl('https://cdn.microlink.io', { timeout: 1000 })
+
+// @ts-expect-error got 16 renamed `lookup` to `dnsLookup`
+createGetLogo({ gotOpts: { lookup: undefined } })
