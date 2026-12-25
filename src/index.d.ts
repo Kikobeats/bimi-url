@@ -1,10 +1,18 @@
-type ResolveLogoUrl = (logoUrl: string, gotOpts?: import('got').Options) => Promise<string | undefined>
+type OptionsInit = import('got', { with: { 'resolution-mode': 'import' } }).OptionsInit
+
+type GotOptions = Omit<OptionsInit, 'timeout' | 'retry'> & {
+  timeout?: OptionsInit['timeout'] | number,
+  retry?: OptionsInit['retry'] | number,
+  maxBody?: number
+}
+
+type ResolveLogoUrl = (logoUrl: string, gotOpts?: GotOptions) => Promise<string | undefined>
 
 type Options = {
   /**
-   * https://github.com/sindresorhus/got#options
+   * https://github.com/Kikobeats/reachable-url#options
    */
-  gotOpts?: import('got').Options,
+  gotOpts?: GotOptions,
 
   /**
    * https://github.com/microlinkhq/keyv/tree/master/packages/memoize#keyvoptions
@@ -47,7 +55,10 @@ declare namespace createGetLogo {
   function toLogoUrl (response: {
     statusCode: number,
     url: string,
-    headers: Record<string, string | undefined>
+    headers: {
+      'content-type'?: string | undefined,
+      [name: string]: string | string[] | undefined
+    }
   }): string | undefined;
 }
 

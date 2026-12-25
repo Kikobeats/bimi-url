@@ -36,12 +36,15 @@
     "txt"
   ],
   "dependencies": {
+    "@keyvhq/core": "~2.2.10",
     "@keyvhq/memoize": "~2.3.0",
-    "reachable-url": "~2.1.4"
+    "got": "~16.3.2",
+    "reachable-url": "~3.0.0"
   },
   "devDependencies": {
     "@commitlint/cli": "latest",
     "@commitlint/config-conventional": "latest",
+    "@types/node": "latest",
     "async-listen": "latest",
     "ava": "latest",
     "c8": "latest",
@@ -50,11 +53,11 @@
     "finepack": "latest",
     "git-authors-cli": "latest",
     "github-generate-release": "latest",
-    "got": "11",
     "nano-staged": "latest",
     "simple-git-hooks": "latest",
     "standard": "latest",
-    "standard-version": "latest"
+    "standard-version": "latest",
+    "typescript": "latest"
   },
   "engines": {
     "node": ">= 24"

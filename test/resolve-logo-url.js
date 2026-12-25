@@ -100,3 +100,15 @@ test('throw when an option is invalid', async t => {
     instanceOf: TypeError
   })
 })
+
+test('send no request when got refuses an option', async t => {
+  let requests = 0
+  const url = await runServer(t, (_, res) => {
+    requests++
+    res.end()
+  })
+
+  t.is(await resolveLogoUrl(`${url}logo.svg`, { lookup: () => {} }), undefined)
+  t.is(await resolveLogoUrl(`${url}logo.svg`, { retry: 'twice' }), undefined)
+  t.is(requests, 0)
+})

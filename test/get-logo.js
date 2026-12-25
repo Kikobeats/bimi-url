@@ -102,6 +102,22 @@ test('cache the absence of a record', async t => {
   t.is(resolveTxt.calls, 1)
 })
 
+test('cache the absence of a reachable logo', async t => {
+  let calls = 0
+  const getLogo = createGetLogoFrom(
+    createResolveTxt({ 'default._bimi.microlink.io': [[RECORD]] }),
+    {
+      resolveLogoUrl: async () => {
+        calls++
+      }
+    }
+  )
+
+  t.is(await getLogo('microlink.io'), undefined)
+  t.is(await getLogo('microlink.io'), undefined)
+  t.is(calls, 1)
+})
+
 test('do not cache a resolver failure', async t => {
   const resolveTxt = countCalls(async () => {
     throw dnsError('ESERVFAIL')
