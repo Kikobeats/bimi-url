@@ -28,6 +28,7 @@ const typecheck = ([module, moduleResolution]) =>
     tsc,
     '--noEmit',
     '--strict',
+    '--exactOptionalPropertyTypes',
     '--ignoreConfig',
     ...['--module', module],
     ...['--moduleResolution', moduleResolution],

@@ -56,7 +56,7 @@ declare namespace createGetLogo {
     statusCode: number,
     url: string,
     headers: {
-      'content-type'?: string,
+      'content-type'?: string | undefined,
       [name: string]: string | string[] | undefined
     }
   }): string | undefined;
