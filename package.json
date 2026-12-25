@@ -37,7 +37,7 @@
   ],
   "dependencies": {
     "@keyvhq/memoize": "~2.3.0",
-    "reachable-url": "~2.1.4"
+    "reachable-url": "~3.0.0"
   },
   "devDependencies": {
     "@commitlint/cli": "latest",
@@ -50,7 +50,7 @@
     "finepack": "latest",
     "git-authors-cli": "latest",
     "github-generate-release": "latest",
-    "got": "11",
+    "got": "16",
     "nano-staged": "latest",
     "simple-git-hooks": "latest",
     "standard": "latest",

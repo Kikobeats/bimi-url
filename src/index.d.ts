@@ -1,10 +1,10 @@
-type ResolveLogoUrl = (logoUrl: string, gotOpts?: import('got').Options) => Promise<string | undefined>
+type ResolveLogoUrl = (logoUrl: string, gotOpts?: import('got').OptionsInit) => Promise<string | undefined>
 
 type Options = {
   /**
    * https://github.com/sindresorhus/got#options
    */
-  gotOpts?: import('got').Options,
+  gotOpts?: import('got').OptionsInit,
 
   /**
    * https://github.com/microlinkhq/keyv/tree/master/packages/memoize#keyvoptions
