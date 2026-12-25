@@ -1,3 +1,13 @@
+## 2.0.0 (2026-12-25)
+
+### ⚠ BREAKING CHANGES
+
+* `gotOpts` follows got 16.
+
+### Features
+
+* use reachable-url 3 ([#12](https://github.com/kikobeats/bimi-url/issues/12)) ([c9077e9](https://github.com/kikobeats/bimi-url/commit/c9077e9e1674edd34bd58c471312ad36cfae584c))
+
 ## 1.0.6 (2026-12-03)
 
 ## [1.0.5](https://github.com/kikobeats/bimi-url/compare/v1.0.4...v1.0.5) (2026-09-17)
