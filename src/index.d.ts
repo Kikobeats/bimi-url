@@ -55,7 +55,10 @@ declare namespace createGetLogo {
   function toLogoUrl (response: {
     statusCode: number,
     url: string,
-    headers: Record<string, string | string[] | undefined>
+    headers: {
+      'content-type'?: string,
+      [name: string]: string | string[] | undefined
+    }
   }): string | undefined;
 }
 
