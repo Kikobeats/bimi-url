@@ -101,7 +101,7 @@ test('throw when an option is invalid', async t => {
   })
 })
 
-test('send no request when got does not know an option', async t => {
+test('send no request when got refuses an option', async t => {
   let requests = 0
   const url = await runServer(t, (_, res) => {
     requests++
@@ -109,5 +109,6 @@ test('send no request when got does not know an option', async t => {
   })
 
   t.is(await resolveLogoUrl(`${url}logo.svg`, { lookup: () => {} }), undefined)
+  t.is(await resolveLogoUrl(`${url}logo.svg`, { retry: 'twice' }), undefined)
   t.is(requests, 0)
 })
