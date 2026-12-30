@@ -72,6 +72,23 @@ const toLogoUrl = response =>
 const defaultResolveLogoUrl = async (logoUrl, gotOpts) =>
   toLogoUrl(await reachableUrl(logoUrl, gotOpts))
 
+const RETRYABLE_CLIENT_ERRORS = new Set([408, 429])
+
+/**
+ * reachable-url answers a 404 of its own when nothing answered, and only a
+ * response got received carries `isFromCache`.
+ */
+const isFailedDownload = ({ isFromCache, statusCode }) =>
+  isFromCache === undefined ||
+  statusCode >= 500 ||
+  RETRYABLE_CLIENT_ERRORS.has(statusCode)
+
+const resolveOrReject = async (logoUrl, gotOpts) => {
+  const response = await reachableUrl(logoUrl, gotOpts)
+  if (isFailedDownload(response)) throw new Error('The logo download failed')
+  return toLogoUrl(response)
+}
+
 const createGetLogo = ({
   gotOpts,
   keyvOpts,
@@ -79,9 +96,12 @@ const createGetLogo = ({
   resolveTxt = dns.promises.resolveTxt,
   selector = 'default'
 } = {}) => {
+  const resolve =
+    resolveLogoUrl === defaultResolveLogoUrl ? resolveOrReject : resolveLogoUrl
+
   const getLogo = async hostname => {
     const location = await getLocation(hostname, resolveTxt)
-    if (location) return resolveLogoUrl(location, gotOpts)
+    if (location) return resolve(location, gotOpts)
   }
 
   const fn = memoize(getLogo, keyvOpts, {
@@ -89,9 +109,9 @@ const createGetLogo = ({
   })
 
   /**
-   * An absent logo and an unreachable resolver are the same answer here, so a
-   * rejection resolves as `undefined` rather than propagating: a caller reading
-   * a logo has nothing to do with a DNS failure other than move on. Only the
+   * An absent logo and a failed lookup are the same answer here, so a rejection
+   * resolves as `undefined` rather than propagating: a caller reading a logo has
+   * nothing to do with a DNS or download failure other than move on. Only the
    * absence is cached, so a failure is retried on the next call.
    *
    * A `TypeError` is not one of those failures: it is the options being wrong,

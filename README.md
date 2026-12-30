@@ -47,7 +47,7 @@ const main = async () => {
 
 The lookup is done against the registrable domain, meaning `blog.example.com` has to be passed as `example.com`.
 
-A domain without a record, a logo that can't be fetched, and a DNS failure all resolve as `undefined`. The only rejection is a `TypeError`, meaning the options are wrong and every call would answer `undefined` otherwise.
+A domain without a record, a logo that can't be fetched, and a DNS failure all resolve as `undefined`, although only an [absence is cached](#keyvopts). The only rejection is a `TypeError`, meaning the options are wrong and every call would answer `undefined` otherwise.
 
 ## API
 
@@ -61,7 +61,7 @@ Returns a `getLogo(domain)` function, memoized per hostname queried.
 
 Type: `object`
 
-Any option to be passed to [reachable-url](https://github.com/Kikobeats/reachable-url) when the logo URL is checked, including [got 16](https://github.com/sindresorhus/got#documentation) options such as `cache`. got refuses an option it does not know, or a value it cannot take, and the logo then counts as not reachable, which is cached like any other absence.
+Any option to be passed to [reachable-url](https://github.com/Kikobeats/reachable-url) when the logo URL is checked, including [got 16](https://github.com/sindresorhus/got#documentation) options such as `cache`. got refuses an option it does not know, or a value it cannot take, and the logo then counts as a failed download, which is not cached.
 
 A negative `maxBody` makes `getLogo` reject with a `TypeError` on the first call rather than silently checking nothing.
 
@@ -71,7 +71,18 @@ Type: `object`
 
 Any option to be passed to [@keyvhq/memoize](https://github.com/microlinkhq/keyv/tree/master/packages/memoize#keyvoptions).
 
-The resolution is memoized per hostname, including the absence of a record. A resolver failure is not cached, so it is retried on the next call.
+The resolution is memoized per hostname. A logo and its absence are cached, and a failure is not, so it is retried on the next call:
+
+| Lookup | Cached |
+| ------ | ------ |
+| No BIMI record, more than one, or no `https` location | yes |
+| A logo download answering a status not listed below, such as `403`, `404` or `410` | yes |
+| A logo download answering something other than an SVG over `https` | yes |
+| A resolver failure | no |
+| A logo download with no answer: DNS, TLS, refused or reset connection, timeout, abort | no |
+| A logo download answering `408`, `429` or `5xx` | no |
+
+`403` counts as an absence because storage services commonly answer it for a file that does not exist.
 
 The default store is an in-memory map that never evicts, so a long running process resolving many domains should supply its own store, plus a `ttl` in milliseconds to bound how long a record is trusted:
 
@@ -95,6 +106,8 @@ Default: `require('bimi-url').resolveLogoUrl`
 It determines if the logo URL published in the record is valid, returning the URL or `undefined`.
 
 The default implementation discards anything not reachable, not served as `image/svg+xml`, or that redirects away from `https`.
+
+Returning `undefined` is cached as an absence, so a custom implementation should throw when the logo could not be checked. `getLogo` still resolves as `undefined`, and the next call tries again. Only the default, used as is, tells the two apart: calling `require('bimi-url').resolveLogoUrl` from your own function returns `undefined` for a failed download too.
 
 ##### resolveTxt
 
