@@ -1,3 +1,9 @@
+## 2.0.1 (2026-12-30)
+
+### Bug Fixes
+
+* do not cache a failed logo download as an absence ([#13](https://github.com/kikobeats/bimi-url/issues/13)) ([6bc5305](https://github.com/kikobeats/bimi-url/commit/6bc53050ef60e3d69de0ffca32e73a959ae64320))
+
 ## 2.0.0 (2026-12-25)
 
 ### ⚠ BREAKING CHANGES
